@@ -9,11 +9,16 @@ coverage/
 
 # config
 keys/*
-.env
+.env*
+!.env.sops.*
+!.env.*.sops.*
 
 # Dependency directories
 node_modules/
 vendor/
 
+# build output and scratch space
+dist/
+.local/
 tmp
 .dev/
