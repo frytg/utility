@@ -1,0 +1,11 @@
+telemetry = false
+
+[install]
+saveTextLockfile = true
+registry = "https://registry.vlt.io/upstream/npm/"
+# 3 days in seconds, the same cooldown as mise minimum_release_age
+minimumReleaseAge = 259200
+exact = true
+
+[install.scopes]
+jsr = "https://npm.jsr.io"

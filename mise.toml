@@ -1,5 +1,16 @@
+[settings]
+minimum_release_age = "3d"
+lockfile = true
+
 [tools]
-node = "26"
-deno = "latest"
-bun = "latest"
-just = "latest"
+node = "26.13.1"
+deno = "2.9.8"
+bun = "1.4.5"
+just = "1.59.0"
+# git hooks: https://hk.jdx.dev
+hk = "2.13.0"
+pkl = "0.33.1"
+# secret scan in the pre-commit hook
+gitleaks = "8.30.1"
+# pin and update GitHub Actions SHAs in `just update`
+pinact = "5.0.2"

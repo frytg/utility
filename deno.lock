@@ -2,23 +2,25 @@
   "version": "5",
   "specifiers": {
     "jsr:@cross/runtime@1.0": "1.0.0",
-    "jsr:@cross/test@^0.0.14": "0.0.14",
+    "jsr:@cross/test@0.0.14": "0.0.14",
     "jsr:@frytg/logger@0.0.3": "0.0.3",
-    "jsr:@std/assert@^1.0.19": "1.0.19",
+    "jsr:@std/assert@1.0.19": "1.0.19",
     "jsr:@std/fmt@^1.0.10": "1.0.10",
     "jsr:@std/internal@^1.0.12": "1.0.14",
-    "npm:@jsr/cross__test@^0.0.14": "0.0.14",
-    "npm:@jsr/frytg__logger@^0.0.3": "0.0.3",
-    "npm:@jsr/std__assert@^1.0.19": "1.0.19",
-    "npm:@jsr/std__fmt@^1.0.10": "1.0.10",
+    "npm:@jsr/cross__test@0.0.14": "0.0.14",
+    "npm:@jsr/frytg__logger@0.0.3": "0.0.3",
+    "npm:@jsr/std__assert@1.0.19": "1.0.19",
+    "npm:@jsr/std__fmt@1.0.10": "1.0.10",
     "npm:@types/luxon@^3.7.5": "3.7.5",
-    "npm:@types/node@^26.1.1": "26.1.1",
-    "npm:@types/sinon@22": "22.0.0",
+    "npm:@types/node@26.1.1": "26.1.1",
+    "npm:@types/sinon@22.0.0": "22.0.0",
+    "npm:luxon@3.7.2": "3.7.2",
     "npm:luxon@^3.7.2": "3.7.2",
-    "npm:oxfmt@0.67": "0.67.0",
-    "npm:oxlint@^1.82.0": "1.82.0",
-    "npm:sinon@^22.1.0": "22.1.0",
-    "npm:tsx@^4.23.13": "4.23.13",
+    "npm:oxfmt@0.67.0": "0.67.0",
+    "npm:oxlint@1.82.0": "1.82.0",
+    "npm:sinon@22.1.0": "22.1.0",
+    "npm:tsx@4.23.13": "4.23.13",
+    "npm:winston@3.19.0": "3.19.0",
     "npm:winston@^3.17.0": "3.19.0",
     "npm:winston@^3.19.0": "3.19.0"
   },
@@ -428,8 +430,8 @@
         "type-detect@4.0.8"
       ]
     },
-    "@sinonjs/fake-timers@15.4.0": {
-      "integrity": "sha512-DsG+8/LscQIQg68J6Ef3dv10u6nVyetYn923s3/sus5eaGfTo1of5WMZSLf0UJc9KDuKPilPH0UDJCjvNbDNCA==",
+    "@sinonjs/fake-timers@15.5.0": {
+      "integrity": "sha512-i7HpIYIsUmdSTQbtBjs2b3VqMgDsVDWfzVPV3MuUrXVqJNZmzFB8YJeM9SPms2bGg5zg7HvKH31sPS1WoLLRFg==",
       "dependencies": [
         "@sinonjs/commons"
       ]
@@ -776,26 +778,24 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@cross/test@^0.0.14",
-      "jsr:@std/assert@^1.0.19",
-      "npm:@types/node@^26.1.1",
-      "npm:@types/sinon@22",
-      "npm:oxfmt@0.67",
-      "npm:oxlint@^1.82.0",
-      "npm:sinon@^22.1.0"
+      "jsr:@cross/test@0.0.14",
+      "jsr:@std/assert@1.0.19",
+      "npm:@types/node@26.1.1",
+      "npm:@types/sinon@22.0.0",
+      "npm:sinon@22.1.0"
     ],
     "packageJson": {
       "dependencies": [
-        "npm:@jsr/cross__test@^0.0.14",
-        "npm:@jsr/frytg__logger@^0.0.3",
-        "npm:@jsr/std__assert@^1.0.19",
-        "npm:@jsr/std__fmt@^1.0.10",
-        "npm:luxon@^3.7.2",
-        "npm:oxfmt@0.67",
-        "npm:oxlint@^1.82.0",
-        "npm:sinon@^22.1.0",
-        "npm:tsx@^4.23.13",
-        "npm:winston@^3.19.0"
+        "npm:@jsr/cross__test@0.0.14",
+        "npm:@jsr/frytg__logger@0.0.3",
+        "npm:@jsr/std__assert@1.0.19",
+        "npm:@jsr/std__fmt@1.0.10",
+        "npm:luxon@3.7.2",
+        "npm:oxfmt@0.67.0",
+        "npm:oxlint@1.82.0",
+        "npm:sinon@22.1.0",
+        "npm:tsx@4.23.13",
+        "npm:winston@3.19.0"
       ]
     },
     "members": {
