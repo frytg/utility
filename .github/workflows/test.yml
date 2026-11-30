@@ -1,4 +1,5 @@
-# adapted from https://github.com/denoland/std/blob/main/.github/workflows/workspace_publish.yml
+# Cross-runtime test matrix on the GitHub mirror (Linux x64/arm64 and macOS).
+# The main lint and test checks run on Tangled, see .tangled/workflows/.
 
 name: ci
 
@@ -13,14 +14,42 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 permissions:
   contents: read
 
 env:
   NODE_ENV: production
+  MISE_DISABLE_TOOLS: hk,pkl,gitleaks,pinact
 
 jobs:
-  test-on-deno-and-lint:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      MISE_DISABLE_TOOLS: hk,pkl,gitleaks,pinact,deno,node
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: just lint
+
+      - name: Format check
+        run: just format-check
+
+  test-on-deno:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     strategy:
@@ -29,30 +58,27 @@ jobs:
         os:
           - ubuntu-24.04
           - ubuntu-24.04-arm
-          - windows-latest
           - macOS-latest
     steps:
-      - name: Set line ending for Windows
-        if: matrix.os == 'windows-latest'
-        run: git config --global core.autocrlf false
-
       - name: Clone repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
 
       - name: Install dependencies
         run: deno install --vendor
 
-      - name: Lint
-        run: just lint
+      - name: Typecheck
+        run: just typecheck
 
       - name: Test
         run: just test
 
       - name: Publish dry run
-        run: deno publish --dry-run
+        run: just publish-dry-run
         if: matrix.os == 'ubuntu-24.04'
 
   test-on-bun:
@@ -64,28 +90,27 @@ jobs:
         os:
           - ubuntu-24.04
           - ubuntu-24.04-arm
-          - windows-latest
           - macOS-latest
     steps:
-      - name: Set line ending for Windows
-        if: matrix.os == 'windows-latest'
-        run: git config --global core.autocrlf false
-
       - name: Clone repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
       - name: Test
-        run: bun test
+        run: just test-bun
 
   test-on-node:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
+    env:
+      MISE_DISABLE_TOOLS: hk,pkl,gitleaks,pinact,node
     strategy:
       fail-fast: false
       matrix:
@@ -95,33 +120,23 @@ jobs:
         os:
           - ubuntu-24.04
           - ubuntu-24.04-arm
-          - windows-latest
           - macOS-latest
     steps:
-      - name: Set line ending for Windows
-        if: matrix.os == 'windows-latest'
-        run: git config --global core.autocrlf false
-
       - name: Clone repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
 
-      - name: Use matrix node version
-        run: mise use --quiet node@${{ matrix.node-version }}
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ matrix.node-version }}
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Test (Windows)
-        if: matrix.os == 'windows-latest'
-        run: |
-          Get-ChildItem -Recurse -Filter *.test.ts | ForEach-Object {
-            bunx tsx --test $_.FullName
-          }
-        shell: pwsh
-
-      - name: Test (Linux/macOS)
-        if: matrix.os != 'windows-latest'
-        run: bunx tsx --test **/*.test.ts
+      - name: Test
+        run: just test-node
