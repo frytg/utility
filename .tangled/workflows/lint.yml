@@ -1,27 +1,56 @@
-# Spindle docs: https://docs.tangled.org/spindles#spindles
+# Spindle docs: https://tangled.org/docs/spindles/
+# Run just lint and just format-check on every push and on pull requests to main.
+# Assign a spindle under repo Settings → Pipelines.
+# almalinux10 (glibc) runs the generic Linux builds that mise installs; bump MISE_VERSION with its two checksums.
 
 when:
-  - event: ["push", "manual"]
-    branch: ["**"]
+  - event: ['push', 'manual']
+    branch: ['**']
+  - event: ['pull_request']
+    branch: ['main']
 
 engine: microvm
-image: alpine
+image: almalinux10
+
+clone:
+  depth: 1
+
+environment:
+  MISE_VERSION: 'v2026.11.10'
+  MISE_LOCKED: '1'
+  MISE_DISABLE_TOOLS: 'deno,node,hk,pkl,gitleaks,pinact'
 
 steps:
-  - name: "Install mise"
+  - name: 'Install mise'
     command: |
       set -euo pipefail
-      apk add --no-cache bash curl
-      curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
-      export PATH="$HOME/.local/bin:$PATH"
-      mise --version
-  - name: "Install dependencies"
+      case "$(uname -m)" in
+        x86_64) arch=x64 sha=70a3cf7776ea97cfdae0b4c49ef348782c454b43b0bb77823cf029840c332946 ;;
+        aarch64) arch=arm64 sha=af305e1efc58433a79b893738bfbf11b4b1662bdea9f0ea71f2ecab990058ad6 ;;
+        *) echo "unsupported arch $(uname -m)"; exit 1 ;;
+      esac
+      curl -fsSL -o /tmp/mise.tar.gz "https://github.com/jdx/mise/releases/download/${MISE_VERSION}/mise-${MISE_VERSION}-linux-${arch}.tar.gz"
+      echo "${sha}  /tmp/mise.tar.gz" | sha256sum -c -
+      tar -xzf /tmp/mise.tar.gz -C /tmp
+      install -D -m 0755 /tmp/mise/bin/mise "$HOME/.local/bin/mise"
+      "$HOME/.local/bin/mise" --version
+  - name: 'Install tools'
     command: |
       set -euo pipefail
       export PATH="$HOME/.local/bin:$PATH"
       mise install
-  - name: "Lint"
+  - name: 'Install dependencies'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise exec -- bun install --frozen-lockfile
+  - name: 'Lint'
     command: |
       set -euo pipefail
       export PATH="$HOME/.local/bin:$PATH"
       mise exec -- just lint
+  - name: 'Format check'
+    command: |
+      set -euo pipefail
+      export PATH="$HOME/.local/bin:$PATH"
+      mise exec -- just format-check
