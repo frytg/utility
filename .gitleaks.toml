@@ -1,0 +1,11 @@
+# gitleaks config: https://github.com/gitleaks/gitleaks#configuration
+# Default rules, plus an allowlist for the public HMAC test vectors.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "HMAC test-vector key in crypto tests"
+condition = "AND"
+paths = ['''^crypto/hmac\.test\.ts$''']
+regexes = ['''^0123456789abcdef$''']

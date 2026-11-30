@@ -1,0 +1,53 @@
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+
+local ignored = List(
+	"**/*.sops.*",
+	"keys/**",
+	"**/bun.lock",
+	"**/deno.lock",
+	"**/mise.lock",
+	"**/coverage/**",
+	"**/node_modules/**",
+	"**/vendor/**"
+)
+
+steps {
+	["format"] {
+		glob = List("**/*.{js,mjs,cjs,ts,mts,cts,json,jsonc,md}")
+		exclude = ignored
+		batch = true
+		check = "just format-check-files {{ files }}"
+		fix = "just format-files {{ files }}"
+	}
+	["lint"] {
+		glob = List("**/*.{js,mjs,cjs,ts,mts,cts}")
+		exclude = ignored
+		batch = true
+		check = "just lint-files {{ files }}"
+	}
+}
+
+hooks {
+	["pre-commit"] {
+		fix = true
+		stash = "git"
+		steps {
+			["secrets"] {
+				check = "gitleaks git --pre-commit --staged --redact --no-banner"
+			}
+		}
+	}
+	["commit-msg"] {
+		steps {
+			["conventional"] = Builtins.check_conventional_commit
+		}
+	}
+	["pre-push"] {
+		steps {
+			["checks"] {
+				check = "just pre-push"
+			}
+		}
+	}
+}
