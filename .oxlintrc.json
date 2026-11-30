@@ -2,13 +2,13 @@
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	"ignorePatterns": ["**/node_modules/**", "**/vendor/**", "**/coverage/**", "**/*.sops.*"],
 	"categories": {
-		"correctness": "warn",
+		"correctness": "error",
 		"nursery": "off",
 		"pedantic": "off",
 		"perf": "off",
 		"restriction": "off",
 		"style": "off",
-		"suspicious": "warn"
+		"suspicious": "error"
 	},
 	"rules": {
 		"import/no-nodejs-modules": "off",

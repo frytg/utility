@@ -1,5 +1,5 @@
 import process from 'node:process'
-import logger from '@frytg/logger'
+import { logger } from '@frytg/logger'
 
 /**
  * Access an environment variable and log an alert and exit if it is not set.

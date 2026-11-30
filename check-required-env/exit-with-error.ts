@@ -1,5 +1,5 @@
 import process from 'node:process'
-import logger from '@frytg/logger'
+import { logger } from '@frytg/logger'
 
 /**
  * Check if an variable is set and log an alert and exit if it is not set.
