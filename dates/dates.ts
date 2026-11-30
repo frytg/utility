@@ -216,7 +216,7 @@ export const getDateHourMinutes = (
 	date: DateTime,
 	locale = DEFAULT_LOCALE,
 	timezone = LOCAL_TIMEZONE,
-	prefer24h = false,
+	prefer24h = false
 ): string =>
 	date
 		.setZone(timezone)
@@ -245,7 +245,7 @@ export const getFullRelativeTime = (
 	date: DateTime,
 	locale = DEFAULT_LOCALE,
 	timezone = LOCAL_TIMEZONE,
-	prefer24h = false,
+	prefer24h = false
 ): string => `${getDateHourMinutes(date, locale, timezone, prefer24h)} (${getRelative(date, locale, timezone)})`
 
 /**

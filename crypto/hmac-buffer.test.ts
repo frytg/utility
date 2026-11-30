@@ -43,7 +43,7 @@ test('bufferFromBase64 - validates valid base64 strings correctly', () => {
 		assertEquals(
 			typeof bufferFromBase64(base64),
 			'object',
-			`bufferFromBase64 should accept valid base64 string "${base64}".`,
+			`bufferFromBase64 should accept valid base64 string "${base64}".`
 		)
 	}
 })
@@ -61,7 +61,7 @@ test('bufferFromBase64 - validates invalid base64 strings correctly', () => {
 			() => bufferFromBase64(base64),
 			Error,
 			'base64', // error message should include
-			`bufferFromBase64 should reject invalid base64 string "${base64}".`,
+			`bufferFromBase64 should reject invalid base64 string "${base64}".`
 		)
 	}
 })
@@ -113,7 +113,7 @@ test('bufferFromHex - validates invalid hex strings correctly', () => {
 			() => bufferFromHex(hex),
 			Error,
 			'Invalid hex string', // error message should include
-			`bufferFromHex should reject invalid hex string "${hex}"`,
+			`bufferFromHex should reject invalid hex string "${hex}"`
 		)
 	}
 })

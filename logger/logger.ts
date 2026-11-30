@@ -73,7 +73,7 @@ const formatConfigLocal: Logform.Format = format.combine(
 	convertGlobals(),
 	format.timestamp(),
 	format.json({ space: 4 }),
-	format.colorize({ all: true }),
+	format.colorize({ all: true })
 )
 
 /**
