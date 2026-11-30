@@ -101,10 +101,11 @@ const results = cases.map((benchCase) => ({
 	ops: runBenchCase(benchCase, iterations),
 }))
 
-const baselineOps = results[0].ops
+const [baseline] = results
+if (!baseline) throw new Error('no benchmark cases defined')
 
 for (const result of results) {
-	const relative = result.ops / baselineOps
-	const relativeLabel = result === results[0] ? 'baseline' : `${(relative * 100).toFixed(1)}%`
+	const relative = result.ops / baseline.ops
+	const relativeLabel = result === baseline ? 'baseline' : `${(relative * 100).toFixed(1)}%`
 	printLine(`${result.name.padEnd(24)} ${result.ops.toFixed(0).padStart(10)} ops/s  (${relativeLabel})`)
 }
