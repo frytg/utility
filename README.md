@@ -10,6 +10,20 @@ The primary repository lives on [tangled.org](https://tangled.org/frytg.digital/
 
 It is tested against Bun, Deno, and Node.js runtimes. Published on [jsr.io (`@frytg`)](https://jsr.io/@frytg).
 
+**Visibility:** Public repository. Use synthetic placeholders (`acme`, `example.com`, `<host>`) in docs and examples.
+Exclude internal hostnames, private URLs, IP addresses, account IDs, and credentials.
+
+## Setup
+
+Tools are pinned in [`mise.toml`](./mise.toml). Install them, the dependencies, and the git hooks:
+
+```bash
+just install
+just hooks-install
+```
+
+Run `just` to list all recipes. `just pre-push` runs the same checks as CI.
+
 ## Tools
 
 - [`@frytg/check-required-env`](./check-required-env/README.md) - Check a required environment variable
@@ -19,10 +33,12 @@ It is tested against Bun, Deno, and Node.js runtimes. Published on [jsr.io (`@fr
 
 ## Lint
 
-Uses oxlint + oxfmt to check and format the code.
+Uses oxlint + oxfmt to check and format the code, and `deno check` for types.
 
 ```bash
 just lint
+just format-check
+just typecheck
 ```
 
 See [_Writing documentation_](https://jsr.io/docs/writing-docs) for details about writing JSDoc.
@@ -35,11 +51,11 @@ This uses [`@cross/test`](https://jsr.io/@cross/test) and [`sinon`](https://sino
 just test
 ```
 
-For Node.js and Bun, install dependencies with [Nub](https://nubjs.com/docs) and run tests:
+Run the same tests on Bun and Node.js:
 
 ```bash
-nub install
-nub run test
+just test-bun
+just test-node
 ```
 
 ## Publish
@@ -47,7 +63,7 @@ nub run test
 Locally check if everything is ok:
 
 ```bash
-deno publish --dry-run
+just publish-dry-run
 ```
 
 Then once everything is pushed or merged on `main`, run the GitHub actions workflow to publish the packages to JSR
