@@ -16,7 +16,7 @@ clone:
   depth: 1
 
 environment:
-  MISE_VERSION: 'v2026.11.10'
+  MISE_VERSION: 'v2026.12.9'
   MISE_LOCKED: '1'
   MISE_DISABLE_TOOLS: 'bun,node,hk,pkl,gitleaks,pinact'
 
@@ -25,8 +25,8 @@ steps:
     command: |
       set -euo pipefail
       case "$(uname -m)" in
-        x86_64) arch=x64 sha=70a3cf7776ea97cfdae0b4c49ef348782c454b43b0bb77823cf029840c332946 ;;
-        aarch64) arch=arm64 sha=af305e1efc58433a79b893738bfbf11b4b1662bdea9f0ea71f2ecab990058ad6 ;;
+        x86_64) arch=x64 sha=3112ee794a9dcd23749df068b95acae96f4fb8380a0469f47aa7b2adcf8fac25 ;;
+        aarch64) arch=arm64 sha=0a67034e8e995a8b158c78dc947637d869668d6a2910ee9277536908574f96f4 ;;
         *) echo "unsupported arch $(uname -m)"; exit 1 ;;
       esac
       curl -fsSL -o /tmp/mise.tar.gz "https://github.com/jdx/mise/releases/download/${MISE_VERSION}/mise-${MISE_VERSION}-linux-${arch}.tar.gz"
